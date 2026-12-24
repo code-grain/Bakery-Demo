@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mt. Kenya Hearth [DEMO] — Quick Order</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 14px 14px 120px; background: #f8f6f2; color: #1f1f1f; }
+    .badge { display: inline-block; background: #d97706; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; letter-spacing: 0.5px; }
+    h1 { margin: 6px 0 4px; font-size: 22px; }
+    .sub { margin: 0 0 16px; font-size: 13px; color: #555; }
+    .cat { font-size: 14px; font-weight: 700; color: #444; margin: 18px 0 8px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .item { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 12px; border-radius: 10px; margin-bottom: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    .item-info { padding-right: 10px; }
+    .item-name { font-size: 15px; font-weight: 600; margin: 0 0 3px; }
+    .item-price { font-size: 13px; color: #15803d; font-weight: 600; }
+    .qty-box { display: flex; align-items: center; gap: 10px; }
+    .qty-btn { width: 32px; height: 32px; border: 1px solid #ccc; background: #fff; border-radius: 8px; font-size: 18px; font-weight: 700; cursor: pointer; }
+    .qty-val { min-width: 18px; text-align: center; font-weight: 700; font-size: 15px; }
+    .checkout { background: #fff; padding: 12px; border-radius: 10px; margin-top: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 8px 0 4px; }
+    select, input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; }
+    .bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e5e5e5; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 -2px 10px rgba(0,0,0,0.08); }
+    .total-lbl { font-size: 12px; color: #666; }
+    .total-val { font-size: 18px; font-weight: 800; color: #111; }
+    .wa-btn { background: #16a34a; color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; padding: 12px 18px; border-radius: 10px; text-align: center; white-space: nowrap; }
+    .wa-btn.disabled { background: #9ca3af; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <span class="badge">DEMO — FICTIONAL BAKERY</span>
+  <h1>Mt. Kenya Hearth</h1>
+  <p class="sub">Freshly baked in Kirinyaga. Tap + to build your order, then send via WhatsApp.</p>
+
+  <div id="menu"></div>
+
+  <div class="checkout">
+    <label for="area">Delivery Area / Pickup</label>
+    <select id="area">
+      <option value="Pickup (Kerugoya Town)">Pickup (Kerugoya Town)</option>
+      <option value="Kerugoya Town">Kerugoya Town</option>
+      <option value="Kutus">Kutus</option>
+      <option value="Sagana">Sagana</option>
+      <option value="Kagio">Kagio</option>
+      <option value="Baricho">Baricho</option>
+    </select>
+
+    <label for="note">Landmark / Order Note (Optional)</label>
+    <input id="note" type="text" placeholder="e.g., Near equity bank, call on arrival" />
+  </div>
+
+  <div class="bar">
+    <div>
+      <div class="total-lbl">Estimated Total</div>
+      <div class="total-val" id="total">KES 0</div>
+    </div>
+    <a id="wa-link" class="wa-btn disabled" href="#">Order on WhatsApp</a>
+  </div>
+
+  <script>
+    // REPLACE with your second WhatsApp Business number (2547xxxxxxxx, no + or spaces)
+    const PHONE_NUMBER = "254735476857";
+
+    const MENU = [
+      { id: "K1", cat: "Fresh Loaves & Buns", name: "Sweet Milk Bread (400g)", price: 70 },
+      { id: "K2", cat: "Fresh Loaves & Buns", name: "Spiced Cinnamon Swirl Buns (4pk)", price: 220 },
+      { id: "K3", cat: "Fresh Loaves & Buns", name: "Wholemeal Brown Bread (400g)", price: 85 },
+      { id: "S1", cat: "Savory & Grab-and-Go", name: "Minced Beef Pie", price: 150 },
+      { id: "S2", cat: "Savory & Grab-and-Go", name: "Crispy Vegetable Samosas (4pk)", price: 160 },
+      { id: "C1", cat: "Cakes & Treats", name: "Vanilla Sponge Slice", price: 180 },
+      { id: "C2", cat: "Cakes & Treats", name: "Black Forest Cake (1kg - 24h notice)", price: 1800 }
+    ];
+
+    const cart = {};
+
+    function renderMenu() {
+      const container = document.getElementById("menu");
+      const cats = [...new Set(MENU.map(m => m.cat))];
+      container.innerHTML = cats.map(cat => `
+        <div class="cat">${cat}</div>
+        ${MENU.filter(m => m.cat === cat).map(item => `
+          <div class="item">
+            <div class="item-info">
+              <div class="item-name">${item.id}: ${item.name}</div>
+              <div class="item-price">KES ${item.price.toLocaleString()}</div>
+            </div>
+            <div class="qty-box">
+              <button class="qty-btn" onclick="updateQty('${item.id}', -1)">−</button>
+              <span class="qty-val" id="qty-${item.id}">${cart[item.id] || 0}</span>
+              <button class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
+            </div>
+          </div>
+        `).join("")}
+      `).join("");
+    }
+
+    function updateQty(id, delta) {
+      cart[id] = Math.max(0, (cart[id] || 0) + delta);
+      document.getElementById(`qty-${id}`).textContent = cart[id];
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const selected = MENU.filter(m => (cart[m.id] || 0) > 0);
+      const total = selected.reduce((sum, m) => sum + m.price * cart[m.id], 0);
+      document.getElementById("total").textContent = `KES ${total.toLocaleString()}`;
+
+      const btn = document.getElementById("wa-link");
+      if (total === 0) {
+        btn.classList.add("disabled");
+        btn.href = "#";
+        return;
+      }
+
+      const area = document.getElementById("area").value;
+      const note = document.getElementById("note").value.trim();
+
+      const lines = [
+        "[DEMO ORDER - Mt. Kenya Hearth]",
+        ...selected.map(m => `• ${cart[m.id]}x ${m.id} ${m.name} (KES ${(m.price * cart[m.id]).toLocaleString()})`),
+        `Subtotal: KES ${total.toLocaleString()}`,
+        `Area: ${area}`,
+        note ? `Note: ${note}` : null,
+        "Payment: M-Pesa Till [000000] / Paybill [000000]"
+      ].filter(Boolean).join("\n");
+
+      btn.classList.remove("disabled");
+      btn.href = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(lines)}`;
+    }
+
+    document.getElementById("area").addEventListener("change", updateSummary);
+    document.getElementById("note").addEventListener("input", updateSummary);
+    renderMenu();
+  </script>
+</body>
+</html>
