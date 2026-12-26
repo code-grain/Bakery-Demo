@@ -6,32 +6,55 @@
   <title>Mt. Kenya Hearth [DEMO] — Quick Order</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; padding: 14px 14px 120px; background: #f8f6f2; color: #1f1f1f; }
-    .badge { display: inline-block; background: #d97706; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; letter-spacing: 0.5px; }
+    body { margin: 0; padding: 14px 14px 128px; background: #f8f6f2; color: #1f1f1f; }
+    .badge { display: inline-block; background: #d97706; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; letter-spacing: 0.4px; }
     h1 { margin: 6px 0 4px; font-size: 22px; }
-    .sub { margin: 0 0 16px; font-size: 13px; color: #555; }
-    .cat { font-size: 14px; font-weight: 700; color: #444; margin: 18px 0 8px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .sub { margin: 0 0 10px; font-size: 13px; color: #555; line-height: 1.4; }
+    .trust { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .pill { background: #fff; border: 1px solid #e5e7eb; padding: 4px 8px; border-radius: 6px; font-size: 11px; color: #374151; font-weight: 600; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: #fff; padding: 10px; border-radius: 10px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); text-align: center; }
+    .step-num { font-size: 11px; font-weight: 800; color: #16a34a; text-transform: uppercase; }
+    .step-txt { font-size: 11px; color: #333; margin-top: 2px; font-weight: 600; }
+    .demo-cta { width: 100%; background: #1f2937; color: #fff; border: none; border-radius: 10px; padding: 10px 12px; font-size: 13px; font-weight: 700; cursor: pointer; margin-bottom: 6px; }
+    .demo-cta:active { opacity: 0.9; }
+    .cat { font-size: 13px; font-weight: 700; color: #444; margin: 16px 0 8px; text-transform: uppercase; letter-spacing: 0.4px; }
     .item { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 12px; border-radius: 10px; margin-bottom: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
     .item-info { padding-right: 10px; }
-    .item-name { font-size: 15px; font-weight: 600; margin: 0 0 3px; }
-    .item-price { font-size: 13px; color: #15803d; font-weight: 600; }
-    .qty-box { display: flex; align-items: center; gap: 10px; }
-    .qty-btn { width: 32px; height: 32px; border: 1px solid #ccc; background: #fff; border-radius: 8px; font-size: 18px; font-weight: 700; cursor: pointer; }
+    .item-name { font-size: 14px; font-weight: 600; margin: 0 0 3px; }
+    .item-price { font-size: 13px; color: #15803d; font-weight: 700; }
+    .qty-box { display: flex; align-items: center; gap: 8px; }
+    .qty-btn { width: 32px; height: 32px; border: 1px solid #d1d5db; background: #fff; border-radius: 8px; font-size: 18px; font-weight: 700; cursor: pointer; }
+    .qty-btn.plus { background: #16a34a; color: #fff; border-color: #16a34a; }
     .qty-val { min-width: 18px; text-align: center; font-weight: 700; font-size: 15px; }
     .checkout { background: #fff; padding: 12px; border-radius: 10px; margin-top: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
     label { display: block; font-size: 13px; font-weight: 600; margin: 8px 0 4px; }
-    select, input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; }
-    .bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e5e5e5; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 -2px 10px rgba(0,0,0,0.08); }
-    .total-lbl { font-size: 12px; color: #666; }
+    select, input { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; background: #fff; }
+    .note-hint { font-size: 11px; color: #6b7280; margin-top: 8px; }
+    .bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e5e5e5; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; box-shadow: 0 -2px 10px rgba(0,0,0,0.08); }
+    .total-lbl { font-size: 11px; color: #666; font-weight: 600; }
     .total-val { font-size: 18px; font-weight: 800; color: #111; }
-    .wa-btn { background: #16a34a; color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; padding: 12px 18px; border-radius: 10px; text-align: center; white-space: nowrap; }
-    .wa-btn.disabled { background: #9ca3af; pointer-events: none; }
+    .wa-btn { background: #16a34a; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 12px 16px; border-radius: 10px; text-align: center; white-space: nowrap; }
+    .wa-btn.disabled { background: #9ca3af; pointer-events: none; font-size: 13px; }
   </style>
 </head>
 <body>
   <span class="badge">DEMO — FICTIONAL BAKERY</span>
   <h1>Mt. Kenya Hearth</h1>
-  <p class="sub">Freshly baked in Kirinyaga. Tap + to build your order, then send via WhatsApp.</p>
+  <p class="sub">Skip the back-and-forth typing. Build your order below and send it straight to WhatsApp.</p>
+
+  <div class="trust">
+    <span class="pill">Open 7 AM – 7 PM</span>
+    <span class="pill">Kerugoya & Kirinyaga</span>
+    <span class="pill">M-Pesa on Confirmation</span>
+  </div>
+
+  <div class="steps">
+    <div><div class="step-num">Step 1</div><div class="step-txt">Tap + on items</div></div>
+    <div><div class="step-num">Step 2</div><div class="step-txt">Pick your area</div></div>
+    <div><div class="step-num">Step 3</div><div class="step-txt">Send on WhatsApp</div></div>
+  </div>
+
+  <button class="demo-cta" onclick="fillSampleOrder()">⚡ Try 1-Tap Sample Order (Demo)</button>
 
   <div id="menu"></div>
 
@@ -47,20 +70,21 @@
     </select>
 
     <label for="note">Landmark / Order Note (Optional)</label>
-    <input id="note" type="text" placeholder="e.g., Near equity bank, call on arrival" />
+    <input id="note" type="text" placeholder="e.g., Near Equity Bank, call on arrival" />
+    <div class="note-hint">No payment is taken on this page. You'll get M-Pesa Till/Paybill details inside WhatsApp after confirmation.</div>
   </div>
 
   <div class="bar">
     <div>
-      <div class="total-lbl">Estimated Total</div>
+      <div class="total-lbl" id="item-count">0 items selected</div>
       <div class="total-val" id="total">KES 0</div>
     </div>
-    <a id="wa-link" class="wa-btn disabled" href="#">Order on WhatsApp</a>
+    <a id="wa-link" class="wa-btn disabled" href="#">Tap + to add items</a>
   </div>
 
   <script>
     // REPLACE with your second WhatsApp Business number (2547xxxxxxxx, no + or spaces)
-    const PHONE_NUMBER = "254735476857";
+    const PHONE_NUMBER = "254700000000";
 
     const MENU = [
       { id: "K1", cat: "Fresh Loaves & Buns", name: "Sweet Milk Bread (400g)", price: 70 },
@@ -88,7 +112,7 @@
             <div class="qty-box">
               <button class="qty-btn" onclick="updateQty('${item.id}', -1)">−</button>
               <span class="qty-val" id="qty-${item.id}">${cart[item.id] || 0}</span>
-              <button class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
+              <button class="qty-btn plus" onclick="updateQty('${item.id}', 1)">+</button>
             </div>
           </div>
         `).join("")}
@@ -101,14 +125,30 @@
       updateSummary();
     }
 
+    function fillSampleOrder() {
+      MENU.forEach(m => { cart[m.id] = 0; });
+      cart["K1"] = 2;
+      cart["S1"] = 1;
+      document.getElementById("area").value = "Kerugoya Town";
+      document.getElementById("note").value = "Near town stage (DEMO)";
+      renderMenu();
+      updateSummary();
+      document.querySelector(".checkout").scrollIntoView({ behavior: "smooth" });
+    }
+
     function updateSummary() {
       const selected = MENU.filter(m => (cart[m.id] || 0) > 0);
+      const qtyTotal = selected.reduce((sum, m) => sum + cart[m.id], 0);
       const total = selected.reduce((sum, m) => sum + m.price * cart[m.id], 0);
+
+      document.getElementById("item-count").textContent =
+        qtyTotal === 1 ? "1 item selected" : `${qtyTotal} items selected`;
       document.getElementById("total").textContent = `KES ${total.toLocaleString()}`;
 
       const btn = document.getElementById("wa-link");
       if (total === 0) {
         btn.classList.add("disabled");
+        btn.textContent = "Tap + to add items";
         btn.href = "#";
         return;
       }
@@ -126,6 +166,7 @@
       ].filter(Boolean).join("\n");
 
       btn.classList.remove("disabled");
+      btn.textContent = "Send Order on WhatsApp →";
       btn.href = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(lines)}`;
     }
 
